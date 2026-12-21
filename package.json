@@ -1,0 +1,9 @@
+{
+  "name": "inventory-blind-spot",
+  "version": "1.0.0",
+  "description": "Three warehouses, one number: a tiny real-time stock ledger",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}

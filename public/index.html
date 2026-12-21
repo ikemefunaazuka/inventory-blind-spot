@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One source of truth</title><link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header><h1>Stock, live</h1><p id="total" class="total"></p></header>
+    <main>
+      <section id="cards" class="cards" aria-live="polite"></section>
+      <form id="form" class="panel">
+        <label>From<select name="from"><option>North</option><option>Central</option><option>South</option></select></label>
+        <label>To<select name="to"><option>South</option><option>Central</option><option>North</option></select></label>
+        <label>Cartons<input name="qty" type="number" min="1" value="20" /></label>
+        <button>Transfer</button>
+      </form>
+      <p id="message" class="message" role="status"></p>
+      <section class="panel"><h2>Movements</h2><ul id="movements"></ul></section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
