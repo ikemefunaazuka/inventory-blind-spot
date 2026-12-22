@@ -1,41 +1,46 @@
 # The Inventory Blind Spot
 
-Three warehouses, one product, three different answers. This is the small demo from Case Study 1 of my Build in Public series:
-a real-time stock dashboard where every screen shows the same number.
+Ask a business with three warehouses how many cartons it has, and you can get three different answers. Nobody lied and nobody
+made a mistake. Everyone was just looking at their own spreadsheet.
 
-It is a teaching version rebuilt for the video. The numbers are examples, and it contains no client data or client code.
+I ran into this problem in a real business, so I rebuilt a small version of the fix that you can run and pull apart. The numbers
+here are made up, and there's no client data or client code in it.
 
-## Run it
+## Try it
 
-Needs Node 20 or newer. There is nothing to install.
+You'll need Node 20 or newer. There's nothing to install.
 
 ```bash
-npm start      # http://localhost:4100
-npm test
+git clone https://github.com/ikemefunaazuka/inventory-blind-spot.git
+cd inventory-blind-spot
+npm start      # then open http://localhost:4100
 ```
 
-Open the page in two windows, send 20 cartons from North to South, and watch both change together.
-Then try to send 500.
+Open that page in two windows side by side. Send 20 cartons from North to South in one, and watch the other change with it.
+Then try to send 500 and see what happens.
 
-## The idea
+## What's the trick?
 
-The app never stores a stock count. It stores **movements** (received, sold, transferred), and the count is the sum of them.
-If a number looks wrong, you can read the list and see why.
+The app never saves a stock count. It saves what happened: 80 came in, 7 were sold, 20 moved to South. The count is just the sum
+of those lines.
 
-| File | What it shows |
-| --- | --- |
-| `ledger.js` | The rules: stock as a sum, a transfer as two movements saved together, no sending more than you have |
-| `server.js` | One place to write, and live updates to every open screen (Server-Sent Events) |
-| `public/app.js` | A screen that draws what the server says and does no maths of its own |
-| `test/ledger.test.js` | Proof that a refused transfer writes nothing |
+So when a number looks wrong, you don't argue about it. You open the list and see why.
+
+## Where to look
+
+- `ledger.js` is the heart of it. A transfer is two lines saved together, so stock can't leave one place without arriving at the other.
+- `server.js` is the one place everything gets written, and it tells every open screen when something changes.
+- `public/app.js` draws what the server says. It does no maths of its own.
+- `test/ledger.test.js` checks the rules, including that a refused transfer saves nothing. Run it with `npm test`.
 
 ## Before you use this for real
 
-Movements live in memory here, so a restart clears them. A real system needs a database with a transaction around each transfer,
-sign-in and permissions, and a stock take that is recorded as its own movement.
+Everything lives in memory, so restarting the app clears it. For a real business you'd want a database with each transfer in a
+transaction, sign-in with permissions, and stock takes saved as their own movement.
 
-## License
+## Say hi
 
-MIT, see [LICENSE](LICENSE).
+I'm Precious. I share builds like this on TikTok and X as **@ikemefunaazuka**, on YouTube as **@precious_ikemefuna_azuka**, and on
+LinkedIn at **in/precious-ikemefuna-azuka**. If your stock numbers have ever disagreed with each other, I'd love to hear the story.
 
-Made by Precious Ikemefuna Azuka.
+[MIT licence](LICENSE), so use it however you like.
